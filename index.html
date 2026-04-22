@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #121212;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .calculator {
+    width: 320px;
+    background: #1e1e1e;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    overflow: hidden;
+  }
+
+  .display {
+    background: #000;
+    color: #0f0;
+    font-size: 32px;
+    text-align: right;
+    padding: 20px;
+    height: 80px;
+    overflow-x: auto;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  button {
+    height: 70px;
+    border: 1px solid #333;
+    font-size: 20px;
+    background: #2a2a2a;
+    color: white;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #3a3a3a;
+  }
+
+  .operator {
+    background: #ff9500;
+    color: black;
+  }
+
+  .equal {
+    background: #00c853;
+    color: black;
+  }
+
+  .clear {
+    background: #d50000;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+  <div id="display" class="display">0</div>
+
+  <div class="buttons">
+    <button class="clear" onclick="clearDisplay()">C</button>
+    <button onclick="deleteLast()">⌫</button>
+    <button class="operator" onclick="append('/')">÷</button>
+    <button class="operator" onclick="append('*')">×</button>
+
+    <button onclick="append('7')">7</button>
+    <button onclick="append('8')">8</button>
+    <button onclick="append('9')">9</button>
+    <button class="operator" onclick="append('-')">−</button>
+
+    <button onclick="append('4')">4</button>
+    <button onclick="append('5')">5</button>
+    <button onclick="append('6')">6</button>
+    <button class="operator" onclick="append('+')">+</button>
+
+    <button onclick="append('1')">1</button>
+    <button onclick="append('2')">2</button>
+    <button onclick="append('3')">3</button>
+    <button class="equal" onclick="calculate()">=</button>
+
+    <button onclick="append('0')" style="grid-column: span 2;">0</button>
+    <button onclick="append('.')">.</button>
+  </div>
+</div>
+
+<script>
+  let display = document.getElementById("display");
+
+  function append(value) {
+    if (display.innerText === "0") {
+      display.innerText = value;
+    } else {
+      display.innerText += value;
+    }
+  }
+
+  function clearDisplay() {
+    display.innerText = "0";
+  }
+
+  function deleteLast() {
+    display.innerText = display.innerText.slice(0, -1) || "0";
+  }
+
+  function calculate() {
+    try {
+      display.innerText = eval(display.innerText);
+    } catch {
+      display.innerText = "Error";
+    }
+  }
+
+  // Keyboard support
+  document.addEventListener("keydown", (e) => {
+    if (!isNaN(e.key) || "+-*/.".includes(e.key)) {
+      append(e.key);
+    } else if (e.key === "Enter") {
+      calculate();
+    } else if (e.key === "Backspace") {
+      deleteLast();
+    } else if (e.key.toLowerCase() === "c") {
+      clearDisplay();
+    }
+  });
+</script>
+
+</body>
+</html>
